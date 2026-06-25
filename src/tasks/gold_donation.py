@@ -21,7 +21,7 @@ MEMBER_TO_DISCORD = {
     "Oliiviier": "oli",
 }
 
-_GOLD_PATTERN = re.compile(r"^(.+?)\s+added\s+(\d+)x\s+Gold\.$")
+_GOLD_PATTERN = re.compile(r"^(.+?)\s+added\s+(\d+)x\s+Gold(?:\s+\(tier\s+\d+\))?\.?$")
 _GOLD_COLOR = 0xFFD700
 _MIN_AMOUNT = 1_000_000
 

@@ -42,6 +42,14 @@ class ClanLogType(StrEnum):
     VAULT_ACCESS_GRANTED = "vault_access_granted"
     EVENT_STARTED = "event_started"
     BULLETIN_UPDATE = "bulletin_update"
+    CLAN_QUEST_REROLLED = "clan_quest_rerolled"
+    CLAN_QUEST_REWARD_CLAIMED = "clan_quest_reward_claimed"
+    WEEKLY_QUEST_COMPLETED = "weekly_quest_completed"
+    WEEKLY_QUEST_LOOT = "weekly_quest_loot"
+    CLAN_BUFF_CLEARED = "clan_buff_cleared"
+    MEMBER_LEFT = "member_left"
+    TOWER_BOSS_CLEARED = "tower_boss_cleared"
+    TOWER_LOOT = "tower_loot"
     UNKNOWN = "unknown"
 
 
@@ -56,6 +64,14 @@ _TYPE_PATTERNS: list[tuple[re.Pattern, ClanLogType]] = [
     (re.compile(r"gave vault access to"), ClanLogType.VAULT_ACCESS_GRANTED),
     (re.compile(r"has started a .+ event with"), ClanLogType.EVENT_STARTED),
     (re.compile(r"updated the bulletin board"), ClanLogType.BULLETIN_UPDATE),
+    (re.compile(r"rerolled a weekly clan quest"), ClanLogType.CLAN_QUEST_REROLLED),
+    (re.compile(r"claimed the clan quest reward"), ClanLogType.CLAN_QUEST_REWARD_CLAIMED),
+    (re.compile(r"^Weekly clan quest completed \("), ClanLogType.WEEKLY_QUEST_COMPLETED),
+    (re.compile(r"^The weekly clan quest (dropped|gave every member)"), ClanLogType.WEEKLY_QUEST_LOOT),
+    (re.compile(r"cleared the clan buff"), ClanLogType.CLAN_BUFF_CLEARED),
+    (re.compile(r" left the clan$"), ClanLogType.MEMBER_LEFT),
+    (re.compile(r"^Arcane Tower: .+ beat the floor \d+ boss"), ClanLogType.TOWER_BOSS_CLEARED),
+    (re.compile(r"received \d+x .+ in their clan loot from the floor \d+ chest"), ClanLogType.TOWER_LOOT),
 ]
 
 

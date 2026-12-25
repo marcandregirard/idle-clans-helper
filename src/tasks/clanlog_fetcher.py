@@ -39,8 +39,6 @@ def _parse_messages(data: list[dict]) -> list[dict]:
 
         message = item.get("message", "")
         log_type = parse_log_type(message)
-        if log_type == ClanLogType.UNKNOWN:
-            logging.warning("[clanlog] unrecognized log message format: %s", message)
         results.append({
             "clan_name": item.get("clanName", ""),
             "member_username": item.get("memberUsername", ""),
@@ -92,6 +90,8 @@ async def fetch_and_store(url: str) -> None:
                     result = await db.execute(stmt)
                     if result.rowcount:
                         inserted += 1
+                        if msg["log_type"] == ClanLogType.UNKNOWN:
+                            logging.warning("[clanlog] unrecognized log message format: %s", msg["message"])
                 await db.commit()
 
             logging.info("[clanlog] fetched %d messages from %s, inserted %d", len(parsed), url, inserted)
